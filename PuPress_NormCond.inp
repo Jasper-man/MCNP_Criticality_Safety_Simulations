@@ -1,9 +1,22 @@
 Plutonium Puck Press Normal Condition
-
 c Cell Cards
+1  4  -2.3  -10  imp:n=1                                         $ The concrete floor
+2  0         10  -12  imp:n=1                                    $ The air outside the glovebox
+3  0         12       imp:n=0                                    $ Outside the universe
 
 c Surface Cards
-1  RCC  0 0 0 
+c
+c Glove Box Geometry
+10 RPP  -60.96 60.96 -45.72 45.72 0 76.2                           $ inner GB
+11 RPP -61.198125 61.198125 -45.958125 45.958125 -0.47625 76.67625 $ outer GB 
+12 so  150                                                         $ The outside world
+c
+c Press Geometry
+20 RCC 0 0 0  0 0 20.32  6.35                                      $ inner press fixture
+21 RCC 0 0 0  0 0 20.32 10.16                                      $ outer press fixture
+22 RCC 0 0 0  0 0 7.62  6.35                                       $ press head
+23 RCC 0 0 7.62  0 0 30.48  3.81                                   $ press shaft
+
 
 c Data Cards
 c
