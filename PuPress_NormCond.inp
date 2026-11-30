@@ -64,10 +64,10 @@ c ----- Press Geometry -----
 20 RCC 0 0 3.81  0 0 16.51  6.35                                 $ inner press fixture
 21 RCC 0 0 0  0 0 20.32 10.16                                    $ outer press fixture
 22 RCC 0 0 20.32  0 0 10  3.81                                   $ press shaft
-23 pz  6.127                                                     $ height of the puck
+23 pz  4.61                                                     $ height of the puck
 c
 c ----- SAVY Geometry -----
-30 pz  3.827                         $ Height of the pucks
+30 pz  2.315                         $ Height of the pucks
 31 RCC 0 0 1.51  0 0 17.17  6.92     $ SAVY 1 inner surface
 32 RCC 0 0 0  0 0 20.19  8.31        $ SAVY 1 outer surface
 c
