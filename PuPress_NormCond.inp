@@ -6,13 +6,13 @@ c ----- Glove Box Cells (u=0) ------
 12  0          11 -12 imp:n=1                                        $ The air outside the glovebox
 13  0          12     imp:n=0                                        $ Outside the universe
 c ----- Press Cut cell (u=1 centered at 0,0,0) -----
-20  1  -15    -20 -23  u=1 imp:n=1                                   $ The Pu in the press
+20  1  -9.8    -20 -23  u=1 imp:n=1                                   $ The Pu in the press
 21  2  -7.92  -20  23  u=1 imp:n=1                                   $ This will represent the head of the press
 22  2  -7.92   20 -21  u=1 imp:n=1                                   $ This defines the press wall
 23  2  -7.92  -22      u=1 imp:n=1                                   $ The press shaft
 24  0          22  21  u=1 imp:n=1                                   $ air outside the pressing fixture
 c ----- SAVY cut cell (u=2 centered at 0,0,0)-----
-30  1  -15    -31 -30  u=2 imp:n=1                                   $ The Pu in the SAVY
+30  1  -9.8    -31 -30  u=2 imp:n=1                                   $ The Pu in the SAVY
 31  0         -31  30  u=2 imp:n=1                                   $ The air in the SAVY
 32  2  -7.92   31 -32  u=2 imp:n=1                                   $ SAVY wall 
 33  0          32      u=2 imp:n=1                                   $ Local gas filling the rest of universe 2
@@ -167,7 +167,7 @@ m5    1001.00c   0.666590     $ Light Water
 mt5 h-h2o.40t
 c
 c Criticality Cards
-kcode  10000  1.0  50  250
+kcode  10000  1.0  75  250
 ksrc   20.00   1.00  5.00
        51.96  36.72  2.70
        51.96  19.80  2.70
