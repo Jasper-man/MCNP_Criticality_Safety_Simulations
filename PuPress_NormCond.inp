@@ -2,7 +2,7 @@ Plutonium Puck Press Normal Condition
 c Cell Cards
 c ----- Glove Box Cells (u=0) ------
 10  4  -7.92   10 -11 imp:n=1                                       $ The glovebox definition
-11  0          -10 100 101   imp:n=1                                      $ Assume the inside of the box is oxygen for now
+11  0          -10 100 101 102 103 104 105  imp:n=1                                      $ Assume the inside of the box is oxygen for now
 12  0         11 -12  imp:n=1                                    $ The air outside the glovebox
 13  0         12       imp:n=0                                    $ Outside the universe
 c ----- Press Cells (u=1) -----
@@ -17,12 +17,20 @@ c ----- SAVY cut cell (u=2 centered at 0,0,0)-----
 c ----- SAVY paste cells -----
 100  0  -100  fill=2  (51.96 36.72 0.01)  imp:n=1  $ SAVY 1
 101  0  -101  fill=2  (51.96 18.00 0.01)  imp:n=1  $ SAVY 2
+102  0  -102  fill=2  (51.96 0 0.01)  imp:n=1  $ SAVY 3
+103  0  -103  fill=2  (33.96 36.72 0.01)  imp:n=1  $ SAVY 4
+104  0  -104  fill=2  (33.96 18.00 0.01)  imp:n=1  $ SAVY 5
+105  0  -105  fill=2  (15.96 36.72 0.01)  imp:n=1  $ SAVY 6
 
 c Surface Cards
 c
 c ----- Universe Holder Geomtries -----
 100 RCC  51.96 36.72 0.01  0 0 20.3  8.4                           $ cutter 1 for the SAVY
 101 RCC  51.96 18.00 0.01  0 0 20.3  8.4                           $ cutter 2 for the SAVY
+102 RCC  51.96 0 0.01  0 0 20.3  8.4                           $ cutter 3 for the SAVY
+103 RCC  33.96 36.72 0.01  0 0 20.3  8.4                           $ cutter 4 for the SAVY
+104 RCC  33.96 18.00 0.01  0 0 20.3  8.4                           $ cutter 5 for the SAVY
+105 RCC  15.96 36.72 0.01  0 0 20.3  8.4                           $ cutter 6 for the SAVY
 c
 c ----- Glove Box Geometry -----
 10 RPP  -60.96 60.96 -45.72 45.72 0 76.2                           $ inner GB (origin is at the center of the box)
