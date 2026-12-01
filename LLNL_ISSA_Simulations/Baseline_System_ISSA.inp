@@ -1,0 +1,101 @@
+Baseline system and 3He Detector
+c ===============================
+c        Cell Cards
+c ===============================
+c
+c ===== Universe Definitions =====
+c
+c ----- Exterior Plates (u=1) -----
+100  3  -3.27  11 -12 -14 15  u=1  imp:n=1
+101  4  -2.7  10 -11 -16 17  u=1  imp:n=1
+102  4  -2.7  12 -13 -16 17  u=1  imp:n=1
+
+c ===============================
+c        Surface Cards
+c ===============================
+c
+c ===== Universe Cuts =====
+c
+c ----- Assembly Universe (u = 10) Plate Slots (0 to 7.66318 cm = 3.017 in)
+1000  RPP  0.475 7.19  0.000000 0.403325  0 62.5475  $ Plate 1 (Bottom Exterior)
+1001  RPP  0.475 7.19  0.403325 0.806651  0 62.5475  $ Plate 2 (Interior 1)
+1002  RPP  0.475 7.19  0.806651 1.209976  0 62.5475  $ Plate 3 (Interior 2)
+1003  RPP  0.475 7.19  1.209976 1.613301  0 62.5475  $ Plate 4 (Interior 3)
+1004  RPP  0.475 7.19  1.613301 2.016626  0 62.5475  $ Plate 5 (Interior 4)
+1005  RPP  0.475 7.19  2.016626 2.419952  0 62.5475  $ Plate 6 (Interior 5)
+1006  RPP  0.475 7.19  2.419952 2.823277  0 62.5475  $ Plate 7 (Interior 6)
+1007  RPP  0.475 7.19  2.823277 3.226602  0 62.5475  $ Plate 8 (Interior 7)
+1008  RPP  0.475 7.19  3.226602 3.629927  0 62.5475  $ Plate 9 (Interior 8)
+1009  RPP  0.475 7.19  3.629927 4.033253  0 62.5475  $ Plate 10 (Interior 9)
+1010  RPP  0.475 7.19  4.033253 4.436578  0 62.5475  $ Plate 11 (Interior 10)
+1011  RPP  0.475 7.19  4.436578 4.839903  0 62.5475  $ Plate 12 (Interior 11)
+1012  RPP  0.475 7.19  4.839903 5.243228  0 62.5475  $ Plate 13 (Interior 12)
+1013  RPP  0.475 7.19  5.243228 5.646554  0 62.5475  $ Plate 14 (Interior 13)
+1014  RPP  0.475 7.19  5.646554 6.049879  0 62.5475  $ Plate 15 (Interior 14)
+1015  RPP  0.475 7.19  6.049879 6.453204  0 62.5475  $ Plate 16 (Interior 15)
+1016  RPP  0.475 7.19  6.453204 6.856529  0 62.5475  $ Plate 17 (Interior 16)
+1017  RPP  0.475 7.19  6.856529 7.259855  0 62.5475  $ Plate 18 (Interior 17)
+1018  RPP  0.475 7.19  7.259855 7.663180  0 62.5475  $ Plate 19 (Top Exterior)
+
+c ===== Assembly Geometry (built at the origin) =====
+c
+c ----- EXTERIOR Fuel Plates
+10  cz  13.97            $ INNER fuel plate at 0,0
+11  c/z  0 0.057  13.97  $ Start of the fuel
+12  c/z  0 0.108  13.97  $ End of the fuel 
+13  c/z  0 0.165  13.97  $ OUTER fuel plate at 0,0
+14  px  3.302            $ meat width +x
+15  px  -3.302           $ meat width -x
+16  px  3.356            $ cladding width +x
+17  px  -3.356            $ cladding width -x
+18  pz  62.5475          $ top cutoff for the fuel length
+19  pz  0                $ bottom cutoss for the fuel length
+
+
+c ===============================
+c        Data Cards
+c ===============================
+c
+c ===== Material Cards =====
+c
+m1    1001.00c   0.666590     $ Light Water
+      1002.00c   0.000077
+      8016.00c   0.332523
+      8017.00c   0.000127
+      8018.00c   0.000683
+mt1 h-h2o.40t
+c
+m2    6012.00c  0.003596      $ Stainless Steel 304
+      6013.00c  3.88945E-05
+     25055.00c  0.01987
+     15031.00c  0.000793
+     16032.00c  4.85399E-04
+     16033.00c  3.8325E-06
+     16034.00c  2.17175E-05
+     16036.00c  5.11E-08
+     14028.00c  0.017922618
+     14029.00c  0.000910483
+     14030.00c  0.000600899
+     24050.00c  0.008665798
+     24052.00c  0.167111295
+     24053.00c  0.018949079
+     24054.00c  0.004716827
+     28058.00c  0.060141264
+     28060.00c  0.023166185
+     28061.00c  0.001007022
+     28062.00c  0.003210915
+     28064.00c  0.000817614
+     26054.00c  0.039042905
+     26056.00c  0.612890111
+     26057.00c  0.014154305
+     26058.00c  0.001883678
+c
+m3   92234.00c  -0.0020  $ (3.27 g/cm3) definition of fuel meat from ISSA report ~12.22g U-235 per plate
+     92235.00c  -0.1837
+     92236.00c  -0.0010
+     92238.00c  -0.0104
+     8016.00c   -0.0358
+     1327.00c   -0.7671
+c
+m4   1327.00c   1      $ (2.7 g/cm3) assume that the rest of the assembly is pure Al
+c ===== Criticality Cards =====
