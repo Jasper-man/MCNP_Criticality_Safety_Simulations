@@ -3,12 +3,47 @@ c ===============================
 c        Cell Cards
 c ===============================
 c
+c ----- Surrounding Universe Cell -----
+999 0     +999 imp:n=0
+c ----- Completed Assembly -----
+1 0        -200 +201 -202 +203 -204 +205  fill=2 imp:n=1
+c ----- Moderator Outside the Assembly -----
+200 2  -0.967   #10 #11 #12 #13 #101 #102 #103 #104 #105 #106 #107 #108 #109
+      #110 #111 #112 #113 #114 #115 #116 #117 #118 #119  u=2 imp:n=1
+201 2  -0.967   -999 (+200:-201:+202:-203:+204:-205)  imp:n=1 $ Surrounding moderator
+c
 c ===== Universe Definitions =====
 c
-c ----- Exterior Plates (u=1) -----
-100  3  -3.27  11 -12 -14 15  u=1  imp:n=1
-101  4  -2.7  10 -11 -16 17  u=1  imp:n=1
-102  4  -2.7  12 -13 -16 17  u=1  imp:n=1
+c ----- Assembly Structure (u=2) -----
+10 3  -2.7  -41  u=2 imp:n=1  $ Left side
+11 3  -2.7  -42  u=2 imp:n=1  $ Right side
+12 3  -2.7  +300 -302 +303 -20 +301 -204 +103  u=2 imp:n=1  $ Top endcap
+13 3  -2.7  +300 -302 +303 -20 +301 -104 +205  u=2 imp:n=1  $ Bottom endcap
+c ----- Exterior Plates (u=4) -----
+101  0           +21 -20 +5 -8 -103 +104  u=2 fill=4 imp:n=1  $ Outer plate window (Plate 19)
+1011 1  -3.2748  +2 -3 -101 +102 +6 -7    u=4 imp:n=1         $ Fuel meat
+1012 3  -2.7     #1011                    u=4 imp:n=1         $ Aluminum Casing
+119 like 101 but trcl=(0 -7.67334 0) $ Inner most plate, repeat of outer most plate (Plate 1)
+c ----- Inner Plates (u=3) -----
+102  0           +31 -30 +5 -8 -103 +104  u=2 fill=3 imp:n=1  $ Inner plate window (Plate 18)
+1021 1  -3.2748  +12 -13 -101 +102 +6 -7  u=3 imp:n=1         $ Fuel meat
+1022 3  -2.7     #1021                    u=3 imp:n=1         $ Aluminum Casing
+103 like 102 but trcl=(0 -0.42418 0) $ Plate 17  <---------- Repeats the geometry of the inner plates but translates them
+104 like 102 but trcl=(0 -0.84836 0) $ Plate 16
+105 like 102 but trcl=(0 -1.27254 0) $ Plate 15
+106 like 102 but trcl=(0 -1.69672 0) $ Plate 14
+107 like 102 but trcl=(0 -2.12090 0) $ Plate 13
+108 like 102 but trcl=(0 -2.54508 0) $ Plate 13
+109 like 102 but trcl=(0 -2.96926 0) $ Plate 11
+110 like 102 but trcl=(0 -3.39344 0) $ Plate 10
+111 like 102 but trcl=(0 -3.81762 0) $ Plate 9
+112 like 102 but trcl=(0 -4.24180 0) $ Plate 8
+113 like 102 but trcl=(0 -4.66598 0) $ Plate 7
+114 like 102 but trcl=(0 -5.09016 0) $ Plate 6
+115 like 102 but trcl=(0 -5.51434 0) $ Plate 5
+116 like 102 but trcl=(0 -5.93852 0) $ Plate 4
+117 like 102 but trcl=(0 -6.36270 0) $ Plate 3
+118 like 102 but trcl=(0 -6.78688 0) $ Plate 2
 
 c ===============================
 c        Surface Cards
@@ -16,41 +51,57 @@ c ===============================
 c
 c ===== Universe Cuts =====
 c
-c ----- Assembly Universe (u = 10) Plate Slots (0 to 7.66318 cm = 3.017 in)
-1000  RPP  0.475 7.19  0.000000 0.403325  0 62.5475  $ Plate 1 (Bottom Exterior)
-1001  RPP  0.475 7.19  0.403325 0.806651  0 62.5475  $ Plate 2 (Interior 1)
-1002  RPP  0.475 7.19  0.806651 1.209976  0 62.5475  $ Plate 3 (Interior 2)
-1003  RPP  0.475 7.19  1.209976 1.613301  0 62.5475  $ Plate 4 (Interior 3)
-1004  RPP  0.475 7.19  1.613301 2.016626  0 62.5475  $ Plate 5 (Interior 4)
-1005  RPP  0.475 7.19  2.016626 2.419952  0 62.5475  $ Plate 6 (Interior 5)
-1006  RPP  0.475 7.19  2.419952 2.823277  0 62.5475  $ Plate 7 (Interior 6)
-1007  RPP  0.475 7.19  2.823277 3.226602  0 62.5475  $ Plate 8 (Interior 7)
-1008  RPP  0.475 7.19  3.226602 3.629927  0 62.5475  $ Plate 9 (Interior 8)
-1009  RPP  0.475 7.19  3.629927 4.033253  0 62.5475  $ Plate 10 (Interior 9)
-1010  RPP  0.475 7.19  4.033253 4.436578  0 62.5475  $ Plate 11 (Interior 10)
-1011  RPP  0.475 7.19  4.436578 4.839903  0 62.5475  $ Plate 12 (Interior 11)
-1012  RPP  0.475 7.19  4.839903 5.243228  0 62.5475  $ Plate 13 (Interior 12)
-1013  RPP  0.475 7.19  5.243228 5.646554  0 62.5475  $ Plate 14 (Interior 13)
-1014  RPP  0.475 7.19  5.646554 6.049879  0 62.5475  $ Plate 15 (Interior 14)
-1015  RPP  0.475 7.19  6.049879 6.453204  0 62.5475  $ Plate 16 (Interior 15)
-1016  RPP  0.475 7.19  6.453204 6.856529  0 62.5475  $ Plate 17 (Interior 16)
-1017  RPP  0.475 7.19  6.856529 7.259855  0 62.5475  $ Plate 18 (Interior 17)
-1018  RPP  0.475 7.19  7.259855 7.663180  0 62.5475  $ Plate 19 (Top Exterior)
-
+c 
 c ===== Assembly Geometry (built at the origin) =====
 c
-c ----- EXTERIOR Fuel Plates
-10  cz  13.97            $ INNER fuel plate at 0,0
-11  c/z  0 0.057  13.97  $ Start of the fuel
-12  c/z  0 0.108  13.97  $ End of the fuel 
-13  c/z  0 0.165  13.97  $ OUTER fuel plate at 0,0
-14  px  3.302            $ meat width +x
-15  px  -3.302           $ meat width -x
-16  px  3.356            $ cladding width +x
-17  px  -3.356            $ cladding width -x
-18  pz  62.5475          $ top cutoff for the fuel length
-19  pz  0                $ bottom cutoss for the fuel length
-
+C --- Assembly window (add assembly separation by adjusting 200-203)
+200 pz 4.46659 $ (= 3.83159 + sep/2)
+201 pz -4.46659 $ (= -3.83159 - sep/2)
+202 py 9.02462 $ (= 8.38962 + sep/2)
+203 py -0.63500 $ (= 0 - sep/2)
+C -----------------------------------------------------------------------------
+C --- Outer Fuel Plate (0.065 Thickness)
+1 1 cx 13.97000 $ Plate/inner
+2 1 cx 14.02715 $ Alloy/inner
+3 1 cx 14.07795 $ Alloy/outer
+4 1 cx 14.13510 $ Plate/outer
+C -----------------------------------------------------------------------------
+C --- Inner Fuel Plate (0.50 Thickness)
+11 1 cx 13.97000 $ Plate/inner
+12 2 cx 14.00810 $ Alloy/inner
+13 2 cx 14.05890 $ Alloy/outer
+14 1 cx 14.09700 $ Plate/outer
+C -----------------------------------------------------------------------------
+C --- Sides of Fuel Plates
+5 pz -3.35661 $ Plate/LHS
+6 pz -3.30200 $ Alloy/LHS
+7 pz 3.30200 $ Alloy/RHS
+8 pz 3.35661 $ Plate/RHS
+101 px 31.27375 $ top of fuel meat
+102 px -31.02229 $ bottom of fuel meat
+103 px 33.49625 $ top of al casing
+104 px -33.49625 $ bottom of al casing
+204 px 34.44875
+205 px -34.44875
+C -----------------------------------------------------------------------------
+C - Fuel Plates Surfaces Translated In y-Direction
+20 1 cx 14.13510 $ 48.26000 Out
+21 1 cx 13.97000 $ 48.26000 In
+30 2 cx 14.09700 $ 45.72000 Out
+31 2 cx 13.97000 $ 45.72000 In
+C -----------------------------------------------------------------------------
+C --- Structure
+C - Sides
+41 rpp -33.49625 33.49625 0 8.10387 -3.83159 -3.35661 $ Left Side of Aluminum
+42 rpp -33.49625 33.49625 0 8.10387 3.35661 3.83159 $ Right Side of Aluminum
+C - Endcap
+300 c/x 4.19481 0 2.54000
+301 c/x -13.50137 0 14.13510 $ Rounded edge of the endcaps (the other is created by surface 20)
+302 pz 3.83159
+303 pz -3.83159
+c
+c ===== Surrounding Universe Geometry =====
+999 so 101.60000
 
 c ===============================
 c        Data Cards
@@ -58,44 +109,22 @@ c ===============================
 c
 c ===== Material Cards =====
 c
-m1    1001.00c   0.666590     $ Light Water
-      1002.00c   0.000077
-      8016.00c   0.332523
-      8017.00c   0.000127
-      8018.00c   0.000683
-mt1 h-h2o.40t
-c
-m2    6012.00c  0.003596      $ Stainless Steel 304
-      6013.00c  3.88945E-05
-     25055.00c  0.01987
-     15031.00c  0.000793
-     16032.00c  4.85399E-04
-     16033.00c  3.8325E-06
-     16034.00c  2.17175E-05
-     16036.00c  5.11E-08
-     14028.00c  0.017922618
-     14029.00c  0.000910483
-     14030.00c  0.000600899
-     24050.00c  0.008665798
-     24052.00c  0.167111295
-     24053.00c  0.018949079
-     24054.00c  0.004716827
-     28058.00c  0.060141264
-     28060.00c  0.023166185
-     28061.00c  0.001007022
-     28062.00c  0.003210915
-     28064.00c  0.000817614
-     26054.00c  0.039042905
-     26056.00c  0.612890111
-     26057.00c  0.014154305
-     26058.00c  0.001883678
-c
-m3   92234.00c  -0.0020  $ (3.27 g/cm3) definition of fuel meat from ISSA report ~12.22g U-235 per plate
-     92235.00c  -0.1837
-     92236.00c  -0.0010
-     92238.00c  -0.0104
-     8016.00c   -0.0358
-     1327.00c   -0.7671
-c
-m4   1327.00c   1      $ (2.7 g/cm3) assume that the rest of the assembly is pure Al
+m1  $ Fuel w/ 12.22g U-235 per plate
+      8016.80c  -0.0358
+     13027.80c  -0.7671
+     92234.80c  -0.0020
+     92235.80c  -0.1837
+     92236.80c  -0.0010
+     92238.80c  -0.0104
+m2  $ Moderator
+      1001.80c  +2.0
+      8016.80c  +1.0
+m3  $ Aluminum
+     13027.80c  +1.0
 c ===== Criticality Cards =====
+c
+mode n
+kcode 10000 1.0 50 250
+ksrc 0 7.8486 0  $ Center fuel plate
+tr1 0 -5.74548 0  $ Shifts the outer most cylinder to be at y=3.03 inches from the origin (see Fig. 6.1)
+tr2 0 -6.18871 0  $ Shifts the first inner fuel element to be 0.117 inches from the outer most fuel element
