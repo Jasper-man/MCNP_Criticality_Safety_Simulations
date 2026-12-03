@@ -11,7 +11,10 @@ c ----- Moderator Outside the Assembly -----
 200 2  -0.967   #10 #11 #12 #13 #101 #102 #103 #104 #105 #106 #107 #108 #109
       #110 #111 #112 #113 #114 #115 #116 #117 #118 #119  u=2 imp:n=1
 201 2  -0.967   -999 (+200:-201:+202:-203:+204:-205)  imp:n=1 $ Surrounding moderator
-c
+c ----- 3x3 lattice box -----
+500  0  -507 508 -509 510 -511 512  fill=20  imp:n=1                   $ Empty lattice shell box
+600  1  -0.9982  -513 #500  imp:n=1                                  $ outer tank providing 4' of reflection to all of the assemblies
+
 c ===== Universe Definitions =====
 c
 c ----- Assembly Structure (u=2) -----
@@ -44,6 +47,13 @@ c ----- Inner Plates (u=3) -----
 116 like 102 but trcl=(0 -5.93852 0) $ Plate 4
 117 like 102 but trcl=(0 -6.36270 0) $ Plate 3
 118 like 102 but trcl=(0 -6.78688 0) $ Plate 2
+c
+c ===== Lattice Universe Definition =====
+50   0      -501 502 -503 504 -505 506  u=20 lat=1  imp:n=1
+     fill=-1:1 -1:1 0:0
+     2 2 2
+     2 2 2
+     2 2 2
 
 c ===============================
 c        Surface Cards
@@ -51,7 +61,23 @@ c ===============================
 c
 c ===== Universe Cuts =====
 c
-c 
+c ----- Lattice cell definitions with spacing -----
+501 px  4.63931
+502 px -4.63931
+503 py  4.27609
+504 py -4.27609
+505 pz  35.40125
+506 pz -35.40125
+c ----- Complete 3x3 lattice geometry -----
+507  px   13.91793
+508  px  -13.91793
+509  py   12.82827
+510  py  -12.82827
+511  pz   35.40125
+512  pz  -35.40125
+c ----- Outer tank of ISSA -----
+513 rpp  -40.0 40.0 -40.0 40.0 -50.0 50.0
+
 c ===== Assembly Geometry (built at the origin) =====
 c
 C --- Assembly window (add assembly separation by adjusting 200-203)
