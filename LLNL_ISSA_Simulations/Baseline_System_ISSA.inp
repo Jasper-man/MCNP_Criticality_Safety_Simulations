@@ -4,17 +4,13 @@ c        Cell Cards
 c ===============================
 c
 c ----- Surrounding Universe Cell -----
-999 0     +999 imp:n=0
-c ----- Completed Assembly -----
-1 0        -200 +201 -202 +203 -204 +205  fill=2 imp:n=1
-c ----- Moderator Outside the Assembly -----
-200 2  -0.967   #10 #11 #12 #13 #101 #102 #103 #104 #105 #106 #107 #108 #109
-      #110 #111 #112 #113 #114 #115 #116 #117 #118 #119  u=2 imp:n=1
-201 2  -0.967   -999 (+200:-201:+202:-203:+204:-205)  imp:n=1 $ Surrounding moderator
-c ----- 3x3 lattice box -----
+999 0     +513 imp:n=0
+c ----- 3x3 lattice box containing assemblies -----
 500  0  -507 508 -509 510 -511 512  fill=20  imp:n=1                   $ Empty lattice shell box
-600  1  -0.9982  -513 #500  imp:n=1                                  $ outer tank providing 4' of reflection to all of the assemblies
-
+600  2  -1  -513 #500  imp:n=1                                  $ outer tank providing 4' of reflection to all of the assemblies
+c ----- moderator -----
+200  2  -1   #10 #11 #12 #13 #101 #102 #103 #104 #105 #106 #107 #108 #109
+      #110 #111 #112 #113 #114 #115 #116 #117 #118 #119  u=2 imp:n=1
 c ===== Universe Definitions =====
 c
 c ----- Assembly Structure (u=2) -----
@@ -62,22 +58,22 @@ c
 c ===== Universe Cuts =====
 c
 c ----- Lattice cell definitions with spacing -----
-501 px  4.63931
-502 px -4.63931
+501 pz  4.63931
+502 pz -4.63931
 503 py  4.27609
 504 py -4.27609
-505 pz  35.40125
-506 pz -35.40125
+505 px  35.40125
+506 px -35.40125
 c ----- Complete 3x3 lattice geometry -----
-507  px   13.91793
-508  px  -13.91793
+507  pz   13.91793
+508  pz  -13.91793
 509  py   12.82827
 510  py  -12.82827
-511  pz   35.40125
-512  pz  -35.40125
+511  px   35.40125
+512  px  -35.40125
 c ----- Outer tank of ISSA -----
 513 rpp  -40.0 40.0 -40.0 40.0 -50.0 50.0
-
+c
 c ===== Assembly Geometry (built at the origin) =====
 c
 C --- Assembly window (add assembly separation by adjusting 200-203)
@@ -135,18 +131,22 @@ c ===============================
 c
 c ===== Material Cards =====
 c
-m1  $ Fuel w/ 12.22g U-235 per plate
-      8016.80c  -0.0358
-     13027.80c  -0.7671
-     92234.80c  -0.0020
-     92235.80c  -0.1837
-     92236.80c  -0.0010
-     92238.80c  -0.0104
-m2  $ Moderator
-      1001.80c  +2.0
-      8016.80c  +1.0
-m3  $ Aluminum
-     13027.80c  +1.0
+c Fuel w/ 12.22g U-235 per plate
+m1      8016.00c  -0.0358
+     13027.00c  -0.7671
+     92234.00c  -0.0020
+     92235.00c  -0.1837
+     92236.00c  -0.0010
+     92238.00c  -0.0104
+c
+c Moderator
+m2      1001.00c  +2.0
+      8016.00c  +1.0
+mt2 h-h2o.40t
+c
+c Aluminum
+m3     13027.00c  +1.0
+c
 c ===== Criticality Cards =====
 c
 mode n
