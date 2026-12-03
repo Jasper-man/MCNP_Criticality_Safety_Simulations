@@ -12,8 +12,8 @@ c ----- moderator -----
 200  2  -0.9982   #10 #11 #12 #13 #101 #102 #103 #104 #105 #106 #107 #108 #109
       #110 #111 #112 #113 #114 #115 #116 #117 #118 #119 u=2 imp:n=1
 c ----- detectors -----
-701  0  -701  fill=7  (0.0 23.20 0.0)  imp:n=1
-702  0  -702  fill=7  (0.0 -14.81 0.0)  imp:n=1
+701  0  -701  fill=7  (0.0  24.10 0.0)  imp:n=1
+702  0  -702  fill=7  (0.0 -15.70 0.0)  imp:n=1
 c
 c ===== Universe Definitions =====
 c
@@ -65,22 +65,22 @@ c
 c ===== Universe Cuts =====
 c
 c ----- Detector Locations -----
-701  rpp  -38.2 38.2  18.12 28.2727  -5.08 5.08
-702  rpp  -38.2 38.2  -19.89 -9.73  -5.08 5.08
-c ----- Lattice cell definitions with 0.35 in (0.889 cm) spacing -----
-501  pz   4.27609   $ Z half-pitch: 3.83159 + 0.44450
-502  pz  -4.27609   $ Z half-pitch: -3.83159 - 0.44450
-503  py   8.83412   $ Y upper bound: 8.38962 + 0.44450
-504  py  -0.44450   $ Y lower bound: 0.00000 - 0.44450
-505  px  35.40125   $ X upper bound (full assembly height)
-506  px -35.40125   $ X lower bound
+701  rpp  -38.2 38.2   19.02  29.18  -5.08 5.08
+702  rpp  -38.2 38.2  -20.78 -10.62  -5.08 5.08
+c ----- Lattice cell definitions with rounded-up spacing -----
+501  pz   4.35   $ Z half-pitch (8.70 cm total Z-pitch)
+502  pz  -4.35
+503  py   9.0   $ Y upper bound (9.60 cm total Y-pitch)
+504  py  -0.6   $ Y lower bound
+505  px  35.5   $ X upper bound
+506  px -35.5   $ X lower bound
 c ----- Complete 3x3 lattice geometry (indices -1:1 in Z and Y, 0:0 in X) -----
-507  pz  12.82827   $ 3 * 4.27609
-508  pz -12.82827   $ -3 * 4.27609
-509  py  18.11274   $ 8.83412 + 9.27862 (one Y-pitch above slot 0)
-510  py  -9.72312   $ -0.44450 - 9.27862 (one Y-pitch below slot 0)
-511  px  35.40125
-512  px -35.40125
+507  pz  13.05   $ 3 * 4.35
+508  pz -13.05   $ -3 * 4.35
+509  py  18.6   $ 9.0 + 9.6
+510  py -10.2   $ -0.6 - 9.6
+511  px  35.5
+512  px -35.5
 c ----- Outer tank of ISSA (>= 4 in / 10.16 cm reflection on all sides) -----
 513  rpp -46.0 46.0 -40.0 40.0 -40.0 40.0
 c
