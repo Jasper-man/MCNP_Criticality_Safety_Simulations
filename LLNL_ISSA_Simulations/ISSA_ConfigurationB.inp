@@ -17,6 +17,8 @@ c ----- detectors -----
 c
 c ===== Universe Definitions =====
 c
+c ----- Empty Water Lattice Slot (u=8) -----
+80   2  -0.9982  -513  u=8 imp:n=1   $ Water-filled slot (automatically clipped to lattice cell)
 c ----- Detector (u=7)-----
 70  4  -0.967  -700 u=7 imp:n=1      $ universe definition at the origin
 71  2  -1      700  u=7 imp:n=1      $ water filling the rest of universe 7
@@ -175,3 +177,7 @@ kcode 1000 1.0 50 250
 ksrc 0 7.8486 0  $ Center fuel plate
 tr1 0 -5.74548 0  $ Shifts the outer most cylinder to be at y=3.03 inches from the origin (see Fig. 6.1)
 tr2 0 -6.18871 0  $ Shifts the first inner fuel element to be 0.117 inches from the outer most fuel element
+c
+c ===== Tally Cards =====
+F1:n  701 702
+C1    0  1  

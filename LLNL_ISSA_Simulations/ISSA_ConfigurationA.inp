@@ -17,6 +17,8 @@ c ----- detectors -----
 c
 c ===== Universe Definitions =====
 c
+c ----- Empty Water Lattice Slot (u=8) -----
+80   2  -0.9982  -513  u=8 imp:n=1   $ Water-filled slot (automatically clipped to lattice cell)
 c ----- Detector (u=7)-----
 70  4  -0.967  -700 u=7 imp:n=1      $ universe definition at the origin
 71  2  -1      700  u=7 imp:n=1      $ water filling the rest of universe 7
@@ -53,10 +55,10 @@ c ----- Inner Plates (u=3) -----
 c
 c ===== Lattice Universe Definition =====
 50   0      -501 502 -503 504 -505 506  u=20 lat=1  imp:n=1
-     fill=-1:1 -1:1 0:0
-     2 2 2
-     2 2 2
-     2 2 2
+     fill=-1:1 -1:1 0:0   $<-------------------------------------------can also be filled in with u=8 water
+     8 8 8
+     8 2 8
+     8 8 8
 
 c ===============================
 c        Surface Cards
@@ -171,7 +173,12 @@ c
 c ===== Criticality Cards =====
 c
 mode n
-kcode 1000 1.0 50 250
-ksrc 0 7.8486 0  $ Center fuel plate
+sdef pos=0.0 4.2 0.0  erg=d1
+sp1  -3  1.025  2.926      $ Cf-252 Watt fission spectrum (state choice in report)
+nps  500000
 tr1 0 -5.74548 0  $ Shifts the outer most cylinder to be at y=3.03 inches from the origin (see Fig. 6.1)
 tr2 0 -6.18871 0  $ Shifts the first inner fuel element to be 0.117 inches from the outer most fuel element
+c
+c ===== Tally Cards =====
+F1:n  701 702
+C1    0  1 
