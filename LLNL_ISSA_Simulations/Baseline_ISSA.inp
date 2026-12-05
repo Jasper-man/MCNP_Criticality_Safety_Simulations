@@ -18,7 +18,7 @@ c
 c ===== Universe Definitions =====
 c
 c ----- Detector (u=7)-----
-70  4  -0.967  -700 u=7 imp:n=1      $ universe definition at the origin
+70  4  -0.967  -700  u=7 imp:n=1      $ universe definition at the origin
 71  2  -1      700  u=7 imp:n=1      $ water filling the rest of universe 7
 c ----- Assembly Structure (u=2) -----
 10 3  -2.7  -41  u=2 imp:n=1  $ Left side
@@ -68,19 +68,19 @@ c ----- Detector Locations -----
 701  rpp  -38.2 38.2   19.02  29.18  -5.08 5.08
 702  rpp  -38.2 38.2  -20.78 -10.62  -5.08 5.08
 c ----- Lattice cell definitions with rounded-up spacing -----
-501  pz   4.35   $ Z half-pitch (8.70 cm total Z-pitch)
-502  pz  -4.35
-503  py   9.0   $ Y upper bound (9.60 cm total Y-pitch)
-504  py  -0.6   $ Y lower bound
-505  px  35.5   $ X upper bound
-506  px -35.5   $ X lower bound
+501  pz   4.35000   $ Z half-pitch (8.70 cm total Z-pitch)
+502  pz  -4.35000
+503  py   9.00000   $ Y upper bound (9.60 cm total Y-pitch)
+504  py  -0.60000   $ Y lower bound
+505  px  35.50000   $ X upper bound
+506  px -35.50000   $ X lower bound
 c ----- Complete 3x3 lattice geometry (indices -1:1 in Z and Y, 0:0 in X) -----
-507  pz  13.05   $ 3 * 4.35
-508  pz -13.05   $ -3 * 4.35
-509  py  18.6   $ 9.0 + 9.6
-510  py -10.2   $ -0.6 - 9.6
-511  px  35.5
-512  px -35.5
+507  pz  13.05000   $ 3 * 4.35000
+508  pz -13.05000   $ -3 * 4.35000
+509  py  18.60000   $ 9.00000 + 9.60000
+510  py -10.20000   $ -0.60000 - 9.60000
+511  px  35.50000
+512  px -35.50000
 c ----- Outer tank of ISSA (>= 4 in / 10.16 cm reflection on all sides) -----
 513  rpp -46.0 46.0 -40.0 40.0 -40.0 40.0
 c
@@ -164,9 +164,6 @@ c
 c Polyethylene Moderator
 m4   1001.00c 0.666662
      6012.00c 0.33333
-c
-c He3 Gas
-m5  2003.00c 1.0
 c
 c ===== Criticality Cards =====
 c

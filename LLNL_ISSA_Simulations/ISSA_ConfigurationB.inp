@@ -179,5 +179,6 @@ tr1 0 -5.74548 0  $ Shifts the outer most cylinder to be at y=3.03 inches from t
 tr2 0 -6.18871 0  $ Shifts the first inner fuel element to be 0.117 inches from the outer most fuel element
 c
 c ===== Tally Cards =====
-F1:n  701 702
-C1    0  1  
+F1:n   (701.1 701.2 701.3 701.4 701.5 701.6)
+       (702.1 702.2 702.3 702.4 702.5 702.6)
+C1     0 1
